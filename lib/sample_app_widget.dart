@@ -10,12 +10,15 @@ class SampleAppWidget extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+    return BlocProvider<ColorCubit>(
+      create: (_) => ColorCubit(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        ),
+        home: const HomeScreen(),
       ),
-      home: const HomeScreen(),
     );
   }
 }
@@ -27,40 +30,37 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ColorCubit(),
-      child: GestureDetector(
-        onTap: () {
-          context.read<ColorCubit>().changeColor();
-        },
-        child: BlocBuilder<ColorCubit, Color>(
-          builder: (_, background) {
-            return Scaffold(
-              backgroundColor: background,
-              body: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      'Hello there',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
+    return GestureDetector(
+      onTap: () {
+        context.read<ColorCubit>().changeColor();
+      },
+      child: BlocBuilder<ColorCubit, Color>(
+        builder: (_, background) {
+          return Scaffold(
+            backgroundColor: background,
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Hello there',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
                     ),
-                    const SizedBox(height: 20),
-                    Text(
-                      "RGB: ${(background.r * 255.0).round().clamp(0, 255)}, "
-                      "${(background.g * 255.0).round().clamp(0, 255)}, "
-                      "${(background.b * 255.0).round().clamp(0, 255)}",
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    "RGB: ${(background.r * 255.0).round().clamp(0, 255)}, "
+                    "${(background.g * 255.0).round().clamp(0, 255)}, "
+                    "${(background.b * 255.0).round().clamp(0, 255)}",
+                    style: const TextStyle(fontSize: 18),
+                  ),
+                ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
